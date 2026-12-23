@@ -2,6 +2,7 @@
 name: graham-netnet-screener
 description: 当需要开发、计算、验证 Graham 净净营运资本(NCAV) 因子时，使用此 skill。适用于 A 股全市场深度价值筛选，排除银行/房地产/非银金融，计算 NCAV 折价因子并生成 buy/sell/hold 信号。
 tags: [quant, alpha, development, stock]
+license: GPL-3.0-only
 ---
 
 # NCAV 折价 Alpha（Graham 净流动资产模型）
@@ -140,7 +141,7 @@ PANDA_BASE_URL=http://pandadata.pandaaiquant.com
 运行脚本时未提供认证信息，将自动提示输入：
 ```bash
 python scripts/factor.py
-# 请输入 PandaAI 用户名（86手机号）: 
+# 请输入 PandaAI 用户名（86手机号）:
 # 请输入 PandaAI 密码:
 ```
 
@@ -176,3 +177,7 @@ python scripts/backtest.py --period 20
 4. **PandaAI data 数据源确认**：所有数据来自 panda_data SDK，无来源不明数据
 5. **Parquet 质量检查通过**：主键唯一、字段完整、score 范围 0-100、signal 枚举正确
 6. **验证脚本输出 PASS**：validate.py 所有检测项输出 ✅ PASS
+
+## 运行与维护
+
+QuantSkills 发布维护者为 abgyjaguo。请保留完整仓库，按照 [运行说明](agents/portable-loader.md) 使用同一套脚本。数据来源、参数和适用假设见 [项目说明](README.md)。数据缺失、样本选择和交易成本会限制结论的适用范围。仅供研究与教育，使用前请核对数据授权与风险，不构成投资建议。
